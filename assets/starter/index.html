@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-motion="full" data-layout-density="regular" data-layout-sidebar-mode="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>示例工作台 · 场景名称</title>
+  <link rel="stylesheet" href="./components.css" />
+</head>
+<body>
+  <!-- 图标：线性 24 网格，统一 fill:none;stroke:currentColor -->
+  <svg class="sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2Z"/><path d="M8 3v18"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="titlebar" id="titlebar">
+      <div class="titlebar-left">
+        <button type="button" class="titlebar-icon" id="sidebarToggle" data-tip="隐藏侧栏 · Ctrl+B" aria-label="隐藏侧栏" aria-pressed="true">
+          <svg class="ico" width="16" height="16" aria-hidden="true"><use href="#i-panel" /></svg>
+        </button>
+        <nav class="titlebar-menus" aria-label="菜单栏">
+          <div class="menu-wrap">
+            <button type="button" class="titlebar-menu" id="menu-main" aria-haspopup="menu" aria-expanded="false" aria-controls="panel-main">工作台</button>
+            <div class="menu" id="panel-main" role="menu" aria-labelledby="menu-main" hidden>
+              <button class="menu-item" role="menuitem" data-action="create">
+                <span class="menu-check"></span><span class="menu-label">新建条目</span><span class="menu-shortcut" data-mac="⌘N" data-win="Ctrl+N"></span>
+              </button>
+              <button class="menu-item" role="menuitem" data-action="copy">
+                <span class="menu-check"></span><span class="menu-label">复制条目摘要</span>
+              </button>
+              <button class="menu-item" role="menuitem" data-action="export">
+                <span class="menu-check"></span><span class="menu-label">导出为文件</span>
+              </button>
+              <div class="menu-sep"></div>
+              <button class="menu-item" role="menuitemcheckbox" data-action="favorite" aria-checked="false">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">收藏当前条目</span>
+              </button>
+              <button class="menu-item" role="menuitem" data-action="sidebar">
+                <span class="menu-check"></span><span class="menu-label">关闭侧栏</span><span class="menu-shortcut" data-mac="⌘B" data-win="Ctrl+B"></span>
+              </button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button type="button" class="titlebar-menu" id="menu-view" aria-haspopup="menu" aria-expanded="false" aria-controls="panel-view">视图</button>
+            <div class="menu" id="panel-view" role="menu" aria-labelledby="menu-view" hidden>
+              <div class="menu-group-label">外观</div>
+              <button class="menu-item" role="menuitemradio" data-set="theme" data-value="light" aria-checked="true">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">浅色</span>
+              </button>
+              <button class="menu-item" role="menuitemradio" data-set="theme" data-value="dark" aria-checked="false">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">深色</span>
+              </button>
+              <button class="menu-item" role="menuitemradio" data-set="theme" data-value="system" aria-checked="false">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">跟随系统</span>
+              </button>
+              <div class="menu-sep"></div>
+              <div class="menu-group-label">侧栏</div>
+              <button class="menu-item" role="menuitemradio" data-set="sidebar-mode" data-value="full" aria-checked="true">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">完整</span>
+              </button>
+              <button class="menu-item" role="menuitemradio" data-set="sidebar-mode" data-value="rail" aria-checked="false">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">图标栏</span>
+              </button>
+              <div class="menu-sep"></div>
+              <div class="menu-group-label">密度</div>
+              <button class="menu-item" role="menuitemradio" data-set="density" data-value="regular" aria-checked="true">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">标准</span>
+              </button>
+              <button class="menu-item" role="menuitemradio" data-set="density" data-value="compact" aria-checked="false">
+                <span class="menu-check"><svg class="ico" width="13" height="13" aria-hidden="true"><use href="#i-check" /></svg></span><span class="menu-label">紧凑</span>
+              </button>
+            </div>
+          </div>
+          <div class="menu-wrap">
+            <button type="button" class="titlebar-menu" id="menu-help" aria-haspopup="menu" aria-expanded="false" aria-controls="panel-help">帮助</button>
+            <div class="menu" id="panel-help" role="menu" aria-labelledby="menu-help" hidden>
+              <button class="menu-item" role="menuitem" data-action="shortcuts">
+                <span class="menu-check"></span><span class="menu-label">键盘快捷键</span>
+              </button>
+              <div class="menu-sep"></div>
+              <button class="menu-item" role="menuitem" data-action="about">
+                <span class="menu-check"></span><span class="menu-label">关于本应用</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="titlebar-center" aria-hidden="true"></div>
+      <div class="titlebar-right">
+        <button type="button" class="theme-toggle" id="themeToggle" data-tip="切换浅色 / 深色" aria-label="切换浅色或深色外观">
+          <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-moon" id="themeIconUse" /></svg>
+        </button>
+        <div class="win-controls">
+          <button type="button" class="win-btn" data-win="min" aria-label="最小化"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-minus" /></svg></button>
+          <button type="button" class="win-btn" data-win="max" aria-label="最大化"><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-square" /></svg></button>
+          <button type="button" class="win-btn close" data-win="close" aria-label="关闭窗口"><svg class="ico" width="15" height="15" aria-hidden="true"><use href="#i-x" /></svg></button>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace" id="workspace">
+      <div class="sidebar-backdrop" id="backdrop" aria-hidden="true"></div>
+      <div class="sidebar-wrap">
+        <aside class="sidebar" aria-label="侧栏">
+          <div class="sidebar-brand">
+            <svg class="sidebar-brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-bg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3b8cff" /><stop offset="0.55" stop-color="#2f5bea" /><stop offset="1" stop-color="#3b1fb8" />
+                </linearGradient>
+                <linearGradient id="brand-gloss" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.30" /><stop offset="0.5" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#brand-bg)" />
+              <path d="M18 40h28M22 34l6-10 5 7 4-5 5 8" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+              <rect x="4" y="4" width="56" height="56" rx="13" fill="url(#brand-gloss)" />
+            </svg>
+            <span class="sidebar-brand-name">场景名称</span>
+          </div>
+
+          <div class="sidebar-head">
+            <span class="sidebar-head-main"><span>条目</span><span class="sidebar-count" id="itemCount">0</span></span>
+            <button type="button" class="icon-btn sm" id="newItem" data-tip="新建条目 · Ctrl+N" aria-label="新建条目">
+              <svg class="ico" width="15" height="15" aria-hidden="true"><use href="#i-plus" /></svg>
+            </button>
+          </div>
+
+          <div class="sidebar-tools">
+            <label class="sidebar-search">
+              <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-search" /></svg>
+              <input class="input" id="searchInput" placeholder="搜索条目或标签" aria-label="搜索条目或标签" spellcheck="false" autocomplete="off" />
+            </label>
+            <div class="seg" id="scopeSeg" role="radiogroup" aria-label="筛选范围">
+              <span class="seg-thumb" aria-hidden="true"></span>
+              <button type="button" role="radio" aria-checked="true" data-scope="all">全部</button>
+              <button type="button" role="radio" aria-checked="false" data-scope="active">进行中</button>
+            </div>
+          </div>
+
+          <div class="nav nav-vms" id="itemList" role="listbox" aria-label="条目列表"></div>
+
+          <div class="nav-system">
+            <button type="button" class="nav-item" id="openCheck" data-tip="检查清单">
+              <span class="nav-icon-badge nav-icon-prep"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-check" /></svg></span>
+              <span class="nav-label">检查清单</span>
+              <span class="badge" id="checkBadge">0/0</span>
+            </button>
+            <button type="button" class="nav-item" id="openAbout" data-tip="关于本应用">
+              <span class="nav-icon-badge nav-icon-about"><svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-info" /></svg></span>
+              <span class="nav-label">关于本应用</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <main class="main">
+        <div class="scroll" id="scroll">
+          <div class="page" id="page"></div>
+        </div>
+      </main>
+    </div>
+
+    <section class="logs" id="logs" aria-label="运行状态栏">
+      <div class="log-resize-handle" id="logResize" role="separator" aria-orientation="horizontal" aria-label="调整面板高度" tabindex="0">
+        <span class="log-resize-pill"></span>
+      </div>
+      <div class="logbar">
+        <div class="status-telemetry" id="telemetry"></div>
+        <div class="tabs" role="tablist" aria-label="详情面板">
+          <button type="button" class="tab" role="tab" data-tab="summary" aria-selected="true">概览</button>
+          <button type="button" class="tab" role="tab" data-tab="notes" aria-selected="false">说明</button>
+        </div>
+        <span class="spacer"></span>
+        <span class="demo-mark">示例数据</span>
+        <button type="button" class="log-toggle-btn" id="logToggle" aria-expanded="false" aria-controls="logsBody">
+          <span>详情</span><svg class="ico" width="12" height="12" aria-hidden="true"><use href="#i-chevron" /></svg>
+        </button>
+      </div>
+      <div class="logs-body-wrap" id="logsBodyWrap">
+        <div class="logs-body" id="logsBody" role="region" aria-label="详情面板内容"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="dialog sm" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogDesc" hidden>
+    <div class="dialog-head">
+      <div>
+        <h2 class="dialog-title" id="dialogTitle"></h2>
+        <p class="dialog-desc" id="dialogDesc"></p>
+      </div>
+      <button type="button" class="icon-btn sm" id="dialogClose" aria-label="关闭">
+        <svg class="ico" width="14" height="14" aria-hidden="true"><use href="#i-x" /></svg>
+      </button>
+    </div>
+    <div class="dialog-body" id="dialogBody"></div>
+    <div class="dialog-foot" id="dialogFoot"></div>
+  </div>
+
+  <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
+
+  <script src="./shell.js"></script>
+</body>
+</html>
